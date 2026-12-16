@@ -1,0 +1,449 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SeismoID • Simulator Gempa Susulan</title>
+<style>
+@font-face{font-family:J;src:url(font.ttf)}*{box-sizing:border-box}body{margin:0;background:#090f19;color:#eff5fc;font:500 14px J,Arial;--a:#44e0c4;--l:#273446;--s:#9baec3}header{background:#0e1623;border-bottom:1px solid var(--l)}header>div,main{width:min(1190px,92%);margin:auto}header>div,.row,nav,button,h2,.logo,.tag{display:flex;align-items:center;gap:10px}.row,header>div{justify-content:space-between}header>div{height:76px}.logo{font-size:22px;font-weight:800;letter-spacing:-1px}.logo svg{width:39px;height:39px;color:var(--a)}b,output,a{color:var(--a)}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select,.coord{background:#162233;border:1px solid #304156;border-radius:9px;padding:11px 16px;font-weight:650;font-size:13px;justify-content:center}button:hover{background:#22334a}nav{height:100%;gap:30px}nav button{height:100%;background:none;border:0;color:var(--s);border-radius:0;padding:0 4px;border-bottom:2px solid transparent}nav .active{border-color:var(--a);color:var(--a)}main{padding:39px 0}.intro{margin-bottom:28px}h1{margin:0 0 9px;font-size:clamp(26px,3vw,36px);letter-spacing:-1.35px}p,small,.muted,footer{color:var(--s);line-height:1.7;margin:0}.tag{color:var(--a);font-size:12px;border:1px solid #1d4949;background:#0d292d;border-radius:30px;padding:8px 14px;white-space:nowrap}.tag:before,.dot{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:var(--a);box-shadow:0 0 10px #44e0c477}.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:21px}article,dialog{border-radius:17px;background:#101a29;border:1px solid var(--l);overflow:hidden;color:inherit}h2{font-size:17px;letter-spacing:-.35px;margin:0}h2 svg{color:var(--a);width:21px;height:21px}.head{height:67px;padding:0 23px;border-bottom:1px solid var(--l)}.link{padding:6px 0;background:none;border:none;color:var(--s);font-size:12px;gap:6px}.link svg{width:16px}.mapcard{display:flex;flex-direction:column}#map{position:relative;flex:1;min-height:330px;background:radial-gradient(ellipse,#102d41,#091a2a);overflow:hidden}canvas{width:100%;height:100%;position:absolute;cursor:crosshair;touch-action:none}.tools{position:absolute;top:16px;left:16px}.tools button{width:36px;height:36px;background:#101b2bef;border-radius:7px;margin-bottom:4px;font-size:20px}.tools button:last-child{margin-top:10px}.legend{position:absolute;bottom:15px;left:16px;display:flex;align-items:center;gap:9px;background:#091421e8;padding:10px 13px;border:1px solid var(--l);border-radius:8px;font-size:11px}.orange{background:#ff9955;box-shadow:0 0 0 3px #ff874539}.coords{padding:17px 22px;font-size:12px;color:var(--s);gap:12px;flex-wrap:wrap}.coords strong{color:white;margin-left:6px;font-weight:600}.form{padding:22px 24px}label{font-weight:650;font-size:13px}select{display:block;width:100%;margin:11px 0 20px;padding:13px;background:#0b1421}output{background:#123536;font-weight:700;padding:5px 10px;border-radius:7px}input[type=range]{appearance:none;width:100%;height:6px;margin:19px 0 8px;border-radius:10px;background:linear-gradient(90deg,var(--a) var(--v),#314056 var(--v))}input::-webkit-slider-thumb{appearance:none;background:var(--a);width:16px;height:16px;border-radius:100%;box-shadow:0 0 0 4px #40dbbd20}small.row{margin-bottom:21px}.primary{background:var(--a);color:#062320;width:100%;padding:15px;font-weight:800;font-size:14px;border:none}.primary:hover{background:#82efd9}.result{margin:21px 0;padding:23px;display:flex;align-items:center;gap:20px}.wave{border-radius:13px;background:#173139;color:var(--a);padding:14px;display:flex}.wave svg{width:31px;height:31px}.result p{margin-top:6px;font-size:13px}footer{text-align:center;font-size:12px;margin:24px 0}dialog{width:min(620px,94%);padding:28px;overflow:auto}dialog::backdrop{background:#020713bb}h3{margin-top:25px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:13px;border-bottom:1px solid var(--l)}th{color:var(--a)}.scroll{overflow:auto;max-height:440px}.scroll th{position:sticky;top:0;background:#101a29}[hidden]{display:none!important}.info{padding:26px;line-height:1.8}.info p{max-width:900px}.info a{display:inline-block;margin:16px 16px 0 0}.big{font-size:32px;color:var(--a);font-weight:800}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.tag{display:none}header>div{height:auto;flex-wrap:wrap;padding-top:13px}nav{order:3;width:100%;justify-content:space-around;gap:0}nav button{padding:13px 0;font-size:12px}main{padding-top:24px}.head{padding:0 16px}.head small{font-size:10px}.coords{padding:14px}.result{align-items:start;flex-wrap:wrap}.legend{font-size:10px}.info{padding:17px}.logo{font-size:19px}}
+
+header>div,main{width:min(1460px,94%)}
+main{padding-top:29px}
+.grid{grid-template-columns:clamp(295px,24vw,345px) minmax(0,1fr);align-items:start;gap:22px}
+.workspace{min-width:0}
+.region{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(270px,1fr);gap:18px;align-items:stretch}
+.head{padding:0 18px;height:60px}
+.form{padding:18px 20px 20px}
+small.row{margin-bottom:15px}
+.form h3{margin:17px 0 15px;padding-top:16px;border-top:1px solid var(--l);font-size:15px}
+.field{display:flex;align-items:center;background:#0b1421;border:1px solid #304156;border-radius:9px;margin:7px 0 13px;overflow:hidden}
+.field input{width:100%;min-width:0;cursor:text;outline:none;border:none;background:none;padding:12px;font-size:16px;font-variant-numeric:tabular-nums}
+.field button{padding:0;background:none;border:none;font-size:20px;min-width:39px;height:43px;color:#d5e5ef}
+.field button:hover{color:var(--a);background:#19313d}
+.field:focus-within{border-color:var(--a)}
+.field:has([aria-invalid=true]){border-color:#fa8593}
+#issue{color:#ffacb2;margin:0 0 12px;font-size:12px}
+.primary:disabled{opacity:.5;cursor:default}
+.coords{line-height:1.8;padding:13px 17px;border-top:1px solid var(--l);font-size:12px}
+.coords strong{margin:0;color:#cee1ef}
+#map{min-height:350px}
+#mapHint{position:absolute;bottom:58px;margin:0 12px;padding:10px 12px;background:#49212c;color:white;border-radius:6px;font-size:12px}
+ol{padding:0 18px 0 39px;line-height:1.7;font-size:14px;color:#d4dfec;margin:18px 0}
+li{padding-left:4px;margin-bottom:14px}li::marker{color:var(--a);font-weight:750}
+.result{margin:0 0 18px;padding:17px 20px;gap:15px}
+.wave{padding:11px}.wave svg{width:23px;height:23px}
+.result.ready{display:block;padding:0}
+.ready .wave{display:none}
+.banner{padding:19px 22px;background:#10342f;color:#84ead0;border-bottom:1px solid #205348}
+.positive .banner{background:#3c212b;color:#ffa7af;border-color:#63323d}
+.banner h2{font-size:19px;margin:8px 0 0}
+.banner p{color:inherit;font-size:14px;line-height:1.65}
+.banner b{color:inherit;font-weight:800}
+.kicker{font-weight:750;letter-spacing:1.4px;font-size:11px;text-transform:uppercase}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:19px 0}
+.metric{padding:0 16px;min-width:0}
+.metric+.metric{border-left:1px solid var(--l)}
+.metric div{font-size:12px;color:#b6c9db;display:flex;align-items:center;gap:6px;min-height:23px}
+.metric strong{display:block;font-weight:650;font-size:clamp(18px,1.6vw,25px);letter-spacing:-.55px;line-height:1.4;margin-top:4px}
+.help{border:1px solid #74869a;color:#b8cbe0;padding:0;width:18px;height:18px;font-size:12px;border-radius:50%;flex:none;background:none}
+.footnote{border-top:1px solid var(--l);padding:12px 20px;color:var(--s);font-size:12px;line-height:1.7}
+.footnote p{color:#d7e8f5}
+details summary{cursor:pointer;color:var(--a);font-weight:650}
+details p{margin-bottom:6px}
+#explain p{margin-top:16px}
+@media(max-width:1180px){.region{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;row-gap:18px}.metric:nth-child(3){border:none}#map{min-height:405px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.workspace{width:100%}.region{grid-template-columns:1fr}.intro{margin-bottom:18px}#map{min-height:325px}.head{padding:0 14px}.form{padding:16px}.result{padding:15px}.banner{padding:17px}.metric{padding:0 12px}.metric div{font-size:11px;gap:4px}.metric strong{font-size:18px}.banner h2{font-size:17px}.metrics{padding:14px 0}.footnote{padding:11px 15px}}
+@media(max-width:370px){.metric{padding:0 7px}.metric div{font-size:10px}.help{width:16px;height:16px}.head small{max-width:105px}}
+
+.tools.right{left:auto;right:16px}.tools.right~.legend{pointer-events:none}#map:has(.tools.right) #movement{right:auto;left:14px}
+#pin{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:#ff8641;box-shadow:0 0 0 8px #ff813334,0 0 0 9px #ff985391,0 0 0 21px #ff813327,0 0 0 22px #ff985397,0 0 0 34px #ff813324,0 0 0 35px #ff985390}
+#pin.moving{transition:left .23s ease-out,top .23s ease-out}
+#pin.pulse:after{content:"";position:absolute;inset:-4px;border:2px solid #ffb37c;border-radius:100%;animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{transform:scale(3.5);opacity:0}}
+#movement{position:absolute;top:14px;right:14px;background:#0a1421ec;border:1px solid #805035;color:#ffb784;border-radius:8px;font-size:12px;padding:8px 12px;pointer-events:none;font-weight:700;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#pin.moving{transition:none}#pin.pulse:after{animation:none;display:none}}
+.mapTips{padding:0 17px 14px;font-size:11px;line-height:1.7;color:var(--s)}.mapTips a{color:#a5bfd1}.legend,#mapHint{pointer-events:none}#cv{cursor:grab;user-select:none}#cv:focus-visible{outline:2px solid var(--a);outline-offset:-3px}
+</style>
+<header><div><div class=logo><i data-i=pulse></i><span>Seismo<b>ID</b></span></div><nav><button class=active>Simulator</button><button>Data Historis</button><button>Tentang Proyek</button></nav><button onclick="guide.showModal()"><i data-i=shield></i>Kesiapsiagaan</button></div></header>
+<main>
+<section><div class="intro row"><div><h1>Simulator Gempa Susulan</h1><p>Estimasi potensi gempa susulan M ≥ 4,5 dalam 7 hari setelah gempa utama.</p></div><span class=tag>Gradient Boosting</span></div>
+<div class=grid><article><div class="head row" style="gap:4px"><h2 style="font-size:16px"><i data-i=sliders></i>Parameter Gempa Utama</h2><button class=link onclick="resetAll()"><i data-i=reset></i>Reset</button></div>
+<div class=form><label for=province>Provinsi terdekat</label><select id=province></select>
+<label class=row for=mag>Magnitudo utama <output id=mval></output></label><input id=mag type=range min=5.5 max=9.5 step=.1><small class=row><span>5,5 M</span><span>9,5 M</span></small>
+<label class=row for=depth>Kedalaman hiposenter <output id=dval></output></label><input id=depth type=range min=0 max=700><small class=row><span>0 km</span><span>700 km</span></small>
+<h3>Koordinat Episentrum</h3><label for="lat">Lintang (°)</label><div class=field><input id="lat" type=text inputmode=text autocomplete=off aria-describedby="issue" spellcheck=false><button aria-label="Kurangi lintang" onclick="adjust('lat',-1)">−</button><button aria-label="Tambah lintang" onclick="adjust('lat',1)">+</button></div><label for="lon">Bujur (°)</label><div class=field><input id="lon" type=text inputmode=decimal autocomplete=off aria-describedby="issue" spellcheck=false><button aria-label="Kurangi bujur" onclick="adjust('lon',-1)">−</button><button aria-label="Tambah bujur" onclick="adjust('lon',1)">+</button></div><small style="display:block;margin:-3px 0 13px">Gunakan nilai negatif untuk lintang selatan. Setiap langkah ±0,001°.</small><p id=issue role=alert hidden></p><button id=run class=primary onclick="predict()"><i data-i=pulse></i>Jalankan Simulasi</button></div></article><div class=workspace>
+<article class=result aria-live=polite><div class=wave><i data-i=pulse></i></div><div id=result></div></article>
+<div class=region><article class=mapcard><div class="head row"><h2><i data-i=map></i>Peta Episentrum</h2><small>Klik untuk memilih titik</small></div>
+<div id=map><canvas id=cv tabindex="0" aria-label="Peta episentrum. Gunakan roda mouse atau cubit untuk zoom, geser dengan jari atau tombol panah. Tekan Home untuk kembali ke Indonesia."></canvas><div id="pin" aria-hidden="true"></div><div id="movement" role="status" hidden></div><div class=tools><button aria-label="Perbesar" onclick="zoom(1.5)">+</button><button aria-label="Perkecil" onclick="zoom(1/1.5)">−</button><button aria-label="Pusatkan episentrum" title="Pusatkan episentrum" onclick="focusPin()"><i data-i=target></i></button></div><div class=legend><span class="dot orange"></span>Episentrum pilihan　<span class=dot></span>Gempa historis</div><div id=mapHint role=status hidden></div></div>
+<div id=caption class=coords></div><div class="mapTips">Geser peta · Gulir atau cubit untuk zoom<br>Nama kota dari <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></article>
+<article><div class="head row"><h2><i data-i=shield></i>Langkah Kesiapsiagaan</h2></div>
+<ol><li>Waspadai guncangan susulan, termasuk dalam tujuh hari setelah gempa utama. Jauhi kaca dan bangunan yang rusak.</li>
+<li>Saat terjadi guncangan, merunduk, lindungi kepala dan leher, lalu berlindung di bawah meja kokoh dan berpegangan.</li>
+<li>Setelah guncangan reda, periksa jalur evakuasi. Hindari lift dan benda yang mudah roboh.</li>
+<li>Siapkan tas siaga berisi air minum, obat pribadi, senter, peluit, dan dokumen penting.</li>
+<li>Pantau informasi resmi <a href="https://www.bmkg.go.id/">BMKG</a>. Di pesisir, setelah gempa kuat atau lama, segera evakuasi ke tempat tinggi.</li></ol></article></div></div></div>
+<dialog id=explain><div class=row><h2 id=helpTitle></h2><button aria-label="Tutup keterangan" onclick="explain.close()">✕</button></div><p id=helpText></p></dialog><br>
+<p style="font-size:12px">Simulasi akademik untuk edukasi. Ikuti informasi resmi <a href="https://www.bmkg.go.id/">BMKG</a> untuk peringatan dan arahan keselamatan.</p></section>
+<section hidden><h1>Data Historis</h1><p>Kandidat gempa utama M ≥ 5,5 dengan pengamatan lengkap selama tujuh hari. Tanggal dalam UTC.</p><br><article class=info><label for=filter>Wilayah</label><select id=filter></select><p id=stats></p><div class=scroll><table><thead><tr><th>Tanggal<th>Provinsi<th>M<th>Kedalaman<th>Susulan M ≥ 4,5<th>Simulasi<tbody id=records></table></div></article></section>
+<section hidden><h1>Tentang Proyek</h1><article class=info><h2>SeismoID · DATASCAPE Academy 2026</h2><p>Indonesia terletak di pertemuan lempeng tektonik aktif. Tim Polisi Suki Liar meneliti apakah lokasi, magnitudo, dan kedalaman gempa utama dapat membantu mengklasifikasikan kemunculan gempa susulan.</p>
+<h3>Bagaimana simulator bekerja?</h3><p>Kami menyaring katalog USGS menjadi 1.721 kandidat gempa utama tanpa gempa lebih besar di sekitarnya selama 30 hari sebelumnya. Kelas positif berarti setidaknya satu susulan M ≥ 4,5 tercatat dalam radius peristiwa pada dataset selama tujuh hari. Ambang skor model adalah 40% (dipilih melalui analisis ambang batas pada validasi waktu). Empat tingkat risiko pada tampilan hanya mengelompokkan skor untuk memudahkan pembacaan. Model dilatih untuk dua kelas dan tidak menilai dampak kerusakan.</p><p>Masukan mencakup koordinat, provinsi, kedalaman, log energi (4,8 + 1,5 × M), dan indeks gempa dangkal (M dibagi kedalaman dalam km ditambah satu). Klik peta memperkirakan provinsi dari peristiwa historis terdekat. Pilihan provinsi memakai contoh koordinat historis.</p>
+<h3>Evaluasi model</h3><p>Gradient Boosting dipilih sebelum pengujian karena rata-rata F1 pada empat putaran validasi waktu mencapai 0,6501 dibandingkan 0,6382 untuk Random Forest. Data latih berisi 1.376 peristiwa, dengan jeda pengamatan tujuh hari sebelum 345 peristiwa uji. Kualitas probabilitas mentah Gradient Boosting telah divalidasi dengan kurva kalibrasi (Brier Score 0,195 pada data uji), dan penyesuaian ambang klasifikasi ke 40% meningkatkan Recall uji menjadi 0,8136 serta F1 menjadi 0,7254.</p><div class=scroll><table><tr><th>Model<th>Recall uji<th>F1 uji<th>ROC-AUC uji<tr><td>Gradient Boosting (ambang 40%)<td>0,8136<td>0,7254<td>0,7724<tr><td>Gradient Boosting (ambang 50%)<td>0,6875<td>0,6875<td>0,7741<tr><td>Random Forest (ambang 50%)<td>0,6989<td>0,7029<td>0,7692</table></div>
+<h3>Batas penggunaan</h3><p>Skor model dapat keliru, terutama untuk lokasi dan magnitudo yang jarang terwakili. Skor rendah tidak menjamin keamanan. Model tidak memperkirakan waktu persis, kerusakan, atau tsunami. Data historis berasal dari arsip Desember 2026.</p>
+<h3>Tim Polisi Suki Liar</h3><p>Naura Ivana Ramadani (Ketua), Satria Bisma Bagaskara, Muhammad Kafka Rahfi Gifassya, dan Fahrel Nurzazidhan.</p>
+<a href="https://www.kaggle.com/datasets/danielaijdkx/indonesia-earthquakes-usgs-daily">Dataset USGS di Kaggle ↗</a><a href="https://colab.research.google.com/drive/1fyGzHgfb5sEEgJoa0nuggG-dCTUtAH9x?usp=sharing">Notebook Colab ↗</a><a href="https://www.naturalearthdata.com/">Peta Natural Earth ↗</a></article></section>
+<footer>SeismoID　·　Polisi Suki Liar　·　DATASCAPE Academy 2026</footer></main>
+<dialog id=guide><div class=row><h2><i data-i=shield></i>Panduan Kesiapsiagaan</h2><button onclick="guide.close()" aria-label=Tutup>✕</button></div><h3>Saat guncangan terjadi</h3><p>Merunduk, lindungi kepala dan leher, lalu berlindung di bawah meja kokoh dan berpegangan. Jauhi kaca. Di luar ruangan, jauhi bangunan dan tiang listrik.</p><h3>Setelah guncangan reda</h3><p>Keluar dengan tertib lewat tangga jika bangunan rusak. Periksa cedera, waspadai susulan, dan hindari masuk kembali sebelum dinyatakan aman.</p><h3>Jika berada di pesisir</h3><p>Setelah gempa kuat atau lama, segera evakuasi ke tempat tinggi melalui jalur evakuasi tsunami. Jangan menunggu hasil simulasi atau peringatan.</p><br><a href="https://www.bmkg.go.id/">Informasi resmi BMKG ↗</a></dialog>
+<script src=data.js></script><script src=map.js></script>
+<script>
+const icons={pulse:'M1 12h5l3-9 5 18 3-12 2 3h4',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',shield:'M12 2L3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',target:'M12 1v5m0 12v5M1 12h5m12 0h5M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M11 12h2'}
+document.querySelectorAll('i').forEach(i=>i.outerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[i.dataset.i]+'"/></svg>')
+const tabs=[...document.querySelectorAll('nav button')],sections=[...document.querySelectorAll('section')]
+tabs.forEach((b,i)=>b.onclick=()=>{sections.forEach((s,j)=>{s.hidden=i!==j;tabs[j].classList.toggle('active',i===j)});if(i===1)historyList();scrollTo(0,0)})
+const rows=model.rows, provinces=[...new Set(rows.map(r=>r[1]))], local=p=>p.replace('Special Region of Yogyakarta','DI Yogyakarta').replace(/^(West|East|North|Central|South|Southeast) (.+)$/,(_,a,b)=>b+' '+({West:'Barat',East:'Timur',North:'Utara',Central:'Tengah',South:'Selatan',Southeast:'Tenggara'})[a])
+const filterEl=document.getElementById('filter')
+filterEl.add(new Option('Semua provinsi',''))
+provinces.sort((a,b)=>local(a).localeCompare(local(b))).forEach(p=>[province,filterEl].forEach(e=>e.add(new Option(local(p),p))))
+const ctx=cv.getContext('2d'),land=new Path2D(coast),fmt=n=>n.toLocaleString('id-ID'),one=n=>n.toFixed(1).replace('.',',')
+let x,y,cx,cy,z,w,h,k,example
+const marker=document.getElementById('pin'),movementNote=document.getElementById('movement')
+let previousPoint=null,hideMovement
+function placePin(px,py){
+ document.querySelector(".tools").classList.toggle("right",px<70&&py<190)
+ const old=previousPoint
+ previousPoint=null
+ marker.classList.toggle('moving',!!old)
+ marker.style.left=px+'px';marker.style.top=py+'px'
+ if(!old)return
+ marker.classList.remove('pulse')
+ void marker.offsetWidth
+ marker.classList.add('pulse')
+ const north=y-old.y,east=(x-old.x)*Math.cos((old.y+y)*Math.PI/360)
+ const distance=Math.hypot(east,north)
+ clearTimeout(hideMovement)
+ movementNote.hidden=true
+ if(distance*k<4){
+  const arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(Math.atan2(east,north)*4/Math.PI)+8)%8]
+  const meters=Math.round(distance*111195)
+  movementNote.textContent=arrow+'  ≈ '+(meters>=1000?one(meters/1000)+' km':meters+' m')
+  movementNote.hidden=false
+  hideMovement=setTimeout(()=>movementNote.hidden=true,1800)
+ }
+}
+const surface=document.createElement('canvas'),textWidths=new Map()
+let cache=null
+const baseScale=()=>Math.min(w/55,h/23)
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n))
+const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+// Cache a wider area so a drag only copies pixels between redraws.
+function drawCoast(c,d){
+ const ratio=cache?k/cache.k:1
+ if(!cache||cache.w!==w||cache.h!==h||ratio<.78||ratio>1.5||
+    Math.abs(cx-cache.x)*k+w/2>ratio*w*.8||Math.abs(cy-cache.y)*k+h/2>ratio*h*.8){
+  cache={x:cx,y:cy,k,w,h}
+  surface.width=Math.ceil(w*1.62*d);surface.height=Math.ceil(h*1.62*d)
+  const q=surface.getContext('2d')
+  q.setTransform(d*k,0,0,d*k,surface.width/2-cx*k*d,surface.height/2+cy*k*d)
+  q.fillStyle='#224451';q.strokeStyle='#537583';q.lineWidth=.85/k
+  for(const shift of [-360,0,360]){
+   if(Math.abs(cx-shift)>180+.82*w/k)continue
+   q.save();q.translate(shift,0);q.fill(land);q.stroke(land);q.restore()
+  }
+ }
+ const width=surface.width*k/(d*cache.k),height=surface.height*k/(d*cache.k)
+ c.drawImage(surface,(w-width)/2+(cache.x-cx)*k,(h-height)/2+(cy-cache.y)*k,width,height)
+}
+const regions=[[101,0,'Sumatra'],[110,-7.25,'Jawa'],[114,0,'Kalimantan'],[122,-3.5,'Sulawesi'],[137,-4.5,'Papua'],[129,-3.5,'Maluku'],[116,-11,'Nusa Tenggara'],[105,4,'Malaysia'],[127,8,'Filipina'],[102,-10,'Samudra Hindia'],[134,3,'Samudra Pasifik'],[133,-22,'Australia'],[122,5,'Laut Sulawesi'],[101,16,'Thailand'],[104,34,'Tiongkok'],[78,22,'India'],[114,-3,'Indonesia']]
+function labels(c,X,Y){
+ const mx=X(x),my=Y(y),toolsX=mx<70&&my<190?w-70:0
+ const occupied=[[mx-21,my-21,mx+21,my+21],[toolsX,0,toolsX+70,158],[0,h-58,272,h]]
+ c.lineJoin='round';c.lineWidth=3;c.strokeStyle='#081a28de';c.textBaseline='middle'
+ let pinLabel=false
+ function label(t,px,py,city){
+  if(px<0||py<0||px>w||py>h)return
+  const key=c.font+t
+  if(!textWidths.has(key))textWidths.set(key,c.measureText(t).width)
+  const len=textWidths.get(key)
+  const nearMarker=city&&Math.hypot(px-mx,py-my)<20
+  if(nearMarker&&pinLabel)return
+  const gap=k<7?15:k<15?7:4
+  const choices=nearMarker?[[-len/2,my-py-47],[-len/2,my-py+47]]:city?[[6,0],[-len-6,0],[-len/2,-12],[-len/2,13]]:[[-len/2,0]]
+  for(const [dx,dy] of choices){
+   const l=px+dx,r=l+len,v=py+dy
+   if(l<3||r>w-3||v<9||v>h-9||occupied.some(([a,b,e,f])=>r+gap>a&&l-gap<e&&v+gap+5>b&&v-gap-5<f))continue
+   occupied.push([Math.min(l,px)-3,Math.min(v-8,py-3),Math.max(r,px)+3,Math.max(v+8,py+3)])
+   if(nearMarker){
+    pinLabel=true
+    c.save();c.lineWidth=1;c.strokeStyle="#d8e6f4aa";c.beginPath();c.moveTo(px,py);c.lineTo(mx,v+(v<my?8:-8));c.stroke();c.restore()
+   }
+   c.strokeText(t,l,v);c.fillText(t,l,v)
+   if(city){c.beginPath();c.arc(px,py,2.2,0,7);c.stroke();c.fill()}
+   break
+  }
+ }
+ const level=k<12?0:k<26?1:k<44?2:k<68?3:4
+ const cityFont=(w<430?'600 10px':'600 11px')+' J,Arial'
+ function cityLabels(major){
+  c.font=cityFont;c.fillStyle='#eff8fc'
+  for(const entry of cities){
+   const [name,a,b,rank]=entry
+   if(rank>level)break
+   if((rank===0)!==major||Math.abs(b-cy)*k>h/2)continue
+   if((k<5&&entry[4]<5100000)||(k<12&&entry[4]<1100000)||(k<15&&entry[4]>=2500000&&entry[4]<2510000))continue
+   const px=X(a)
+   if(px<0||px>w)continue
+   label(name,px,Y(b),true)
+  }
+ }
+ cityLabels(true)
+ if(k<35)for(const [a,b,t] of regions){
+  if(k<7&&a!==114&&b!==-22&&b!==34&&b!==22)continue
+  if((t==='Indonesia')!==(k<7)&&a===114)continue
+  c.font=/Samudra|Laut/.test(t)?'italic 11px J,Arial':'700 11px J,Arial'
+  c.fillStyle='#91b5c6';label(t.toUpperCase(),X(a),Y(b),false)
+ }
+ cityLabels(false)
+}
+function draw(){
+ if(!cv.clientWidth)return;w=cv.clientWidth;h=cv.clientHeight
+ const d=Math.min(2,devicePixelRatio||1);k=baseScale()*z
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){
+  cv.width=Math.round(w*d);cv.height=Math.round(h*d);cache=null
+ }
+ const c=ctx,X=a=>w/2+((a-cx+540)%360-180)*k,Y=a=>h/2+(cy-a)*k
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);drawCoast(c,d)
+ c.fillStyle='#91bbd00e'
+ const step=k<6?15:k<55?5:1
+ for(let i=-180;i<180;i+=step)c.fillRect(X(i),0,1,h)
+ for(let i=-90;i<=90;i+=step)c.fillRect(0,Y(i),w,1)
+ c.fillStyle='#48dcca9c';c.beginPath()
+ for(const r of rows){
+  const a=X(r[3]),b=Y(r[2])
+  if(a< -4||b< -4||a>w+4||b>h+4)continue
+  const radius=Math.min(3,.8+(r[4]-5.4)*.65)*Math.min(1,Math.sqrt(z))
+  c.moveTo(a+radius,b);c.arc(a,b,radius,0,2*Math.PI)
+ }
+ c.fill()
+ labels(c,X,Y)
+ placePin(X(x),Y(y))
+}
+const pointers=new Map()
+const minScale=()=>Math.min(1,Math.max(.27,h/(180*baseScale())))
+let frame=0,target=null,fling=null,lastFrame=0,dragged=false,vx=0,vy=0,lastMove=0
+function schedule(){
+ if(!frame)frame=requestAnimationFrame(tick)
+}
+function stopMotion(){
+ target=fling=null
+ if(frame)cancelAnimationFrame(frame)
+ frame=0;lastFrame=0
+}
+function constrain(){
+ cx=((cx+540)%360)-180;const limit=clamp(90-h/(2*baseScale()*z),0,78);cy=clamp(cy,-limit,limit)
+}
+function tick(now){
+ frame=0
+ const dt=lastFrame?clamp(now-lastFrame,1,48):16
+ lastFrame=now
+ if(target){
+  const next=z+(target.scale-z)*(1-Math.exp(-dt/68))
+  const done=reduced()||Math.abs(next-target.scale)<.0008*target.scale
+  z=done?target.scale:next
+  cx=target.lon-target.dx/(baseScale()*z)
+  cy=target.lat+target.dy/(baseScale()*z)
+  if(done)target=null
+ }else if(fling){
+  const decay=Math.exp(-dt/138)
+  cx-=fling.vx*138*(1-decay)/(baseScale()*z)
+  cy+=fling.vy*138*(1-decay)/(baseScale()*z)
+  fling.vx*=decay;fling.vy*=decay
+  if(Math.hypot(fling.vx,fling.vy)<.012)fling=null
+ }
+ constrain();draw()
+ if(target||fling)schedule()
+ else lastFrame=0
+}
+function home(){stopMotion();cx=118;cy=-2.5;z=1}
+function focusPin(){stopMotion();cx=x;cy=y;draw()}
+function zoom(f,dx=0,dy=0){
+ if(pointers.size||!w)return
+ const scale=clamp((target?.scale??z)*f,minScale(),24)
+ fling=null
+ target={scale,dx,dy,lon:cx+dx/(baseScale()*z),lat:cy-dy/(baseScale()*z)}
+ schedule()
+}
+cv.addEventListener('wheel',e=>{
+ if(!e.deltaY||pointers.size)return
+ e.preventDefault()
+ const rect=cv.getBoundingClientRect()
+ const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?h:1)
+ zoom(Math.exp(-clamp(delta*(e.ctrlKey ? .012 : .0028),-.8,.8)),e.clientX-rect.left-w/2,e.clientY-rect.top-h/2)
+},{passive:false})
+cv.onkeydown=e=>{
+ if(['+','=','-','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key)){
+  e.preventDefault()
+  if(e.key==='Home'){home();draw();return}
+  if(e.key.length===1){zoom(e.key==='-'?1/1.5:1.5);return}
+  stopMotion();cx+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*60/k
+  cy+=((e.key==='ArrowUp')-(e.key==='ArrowDown'))*60/k;constrain();draw()
+ }
+}
+// Preserve the current view whenever possible. Leave room for the controls and legend.
+function keepVisible(){
+ stopMotion()
+ if(!w||!h)return
+ const scale=Math.min(w/55,h/23)*z
+ const px=w/2+(x-cx)*scale,py=h/2+(cy-y)*scale
+ const margin=Math.min(18,w*.025)
+ if(px<margin||px>w-margin)cx=x+(px<margin?1:-1)*w*.25/scale
+ if(py<24||py>h-65)cy=y+(py<24?-1:1)*h*.16/scale
+}
+function gesture(){
+ const [a,b]=pointers.values()
+ if(!b)return {x:a.x,y:a.y,d:0}
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+cv.onpointerdown=e=>{
+ if(e.button>0||pointers.size>=2)return
+ stopMotion()
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ dragged=pointers.size>1;vx=vy=0;lastMove=performance.now()
+ cv.setPointerCapture(e.pointerId)
+}
+cv.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return
+ const old=gesture()
+ if(!dragged&&Math.hypot(e.clientX-old.x,e.clientY-old.y)<4)return
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ const next=gesture(),now=performance.now(),dt=Math.max(now-lastMove,5)
+ const dx=next.x-old.x,dy=next.y-old.y
+ dragged=true;lastMove=now;cv.style.cursor='grabbing'
+ const scale=baseScale()*z
+ if(pointers.size===2){
+  const rect=cv.getBoundingClientRect(),px=old.x-rect.left-w/2,py=old.y-rect.top-h/2
+  z=clamp(z*next.d/old.d,minScale(),24)
+  cx+=px/scale-(px+dx)/(baseScale()*z)
+  cy-=(py/scale-(py+dy)/(baseScale()*z))
+  vx=vy=0
+ }else{
+  cx-=dx/scale;cy+=dy/scale
+  vx=.45*vx+.55*clamp(dx/dt,-2,2);vy=.45*vy+.55*clamp(dy/dt,-2,2)
+ }
+ constrain();schedule()
+}
+function endPointer(e,cancelled){
+ if(!pointers.delete(e.pointerId))return
+ if(pointers.size){dragged=true;vx=vy=0;lastMove=performance.now();return}
+ cv.style.cursor=''
+ if(cancelled)return
+ if(dragged){
+  if(!reduced()&&performance.now()-lastMove<70&&Math.hypot(vx,vy)>.08){fling={vx,vy};schedule()}
+  return
+ }
+ const a=(cx+(e.offsetX-w/2)/(baseScale()*z)+540)%360-180,b=cy-(e.offsetY-h/2)/(baseScale()*z)
+ if(a<92||a>143||b< -13||b>8){
+  mapHint.textContent='Pilih lokasi antara 13° LS dan 8° LU, serta 92° dan 143° BT.'
+  mapHint.hidden=false;return
+ }
+ lat.value=decimal(b);lon.value=decimal(a);readFields()
+}
+cv.onpointerup=e=>endPointer(e,false)
+cv.onpointercancel=cv.onlostpointercapture=e=>endPointer(e,true)
+const decimal=v=>v.toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:4,useGrouping:false})
+const readNumber=el=>{
+ const raw=el.value.trim().replace('−','-').replace(',','.')
+ return /^[-+]?(?:[0-9]+(?:[.][0-9]{0,4})?|[.][0-9]{1,4})$/.test(raw)?Number(raw):NaN
+}
+function centerSelection(){cx=x;cy=y;z=Math.max(1.9,z)}
+function syncFields(animate=false){
+ movementNote.hidden=true
+ if(!animate)previousPoint=null
+ lat.value=decimal(y);lon.value=decimal(x)
+ validate();update()
+}
+function validate(){
+ let a=readNumber(lon),b=readNumber(lat)
+ const badLat=!(b>=-13&&b<=8),badLon=!(a>=92&&a<=143)
+ lat.setAttribute('aria-invalid',badLat);lon.setAttribute('aria-invalid',badLon)
+ run.disabled=badLat||badLon
+ issue.hidden=!run.disabled
+ issue.textContent=run.disabled?((badLat?'Lintang harus antara −13 dan 8. ':'')+(badLon?'Bujur harus antara 92 dan 143. ':'')+'Gunakan maksimal 4 angka desimal.'):''
+ mapHint.hidden=true
+ return !run.disabled
+}
+function readFields(){
+ if(validate()){
+  const before={x,y}
+  x=readNumber(lon);y=readNumber(lat)
+  if(x!==before.x||y!==before.y)previousPoint=before
+  let dist=r=>(r[3]-x)**2+(r[2]-y)**2
+  province.value=rows.reduce((l,r)=>dist(l)<dist(r)?l:r)[1]
+  keepVisible()
+ }
+ update()
+}
+function adjust(key,direction){
+ const el=document.getElementById(key),v=readNumber(el)
+ const next=(Number.isFinite(v)?v:(el===lat?y:x))+direction*.001
+ el.value=decimal(Math.min(el===lat?8:143,Math.max(el===lat?-13:92,next)))
+ readFields()
+}
+for(const el of [lat,lon]){
+ el.oninput=readFields
+ el.onblur=()=>{if(el.getAttribute('aria-invalid')==='false')el.value=decimal(readNumber(el))}
+ el.onkeydown=e=>{
+  if(e.key==='Enter'&&!run.disabled)predict()
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();adjust(el.id,e.key==='ArrowUp'?1:-1)}
+ }
+}
+function update(){
+ example=null
+ for(let el of [mag,depth])el.style.setProperty('--v',100*(el.value-el.min)/(el.max-el.min)+'%')
+ mval.textContent=(+mag.value).toLocaleString('id-ID',{minimumFractionDigits:1})+' M';dval.textContent=fmt(+depth.value)+' km'
+ caption.innerHTML=run.disabled?'Lengkapi koordinat yang valid untuk memperbarui peta.':'Koordinat episentrum <strong>'+decimal(y)+'°, '+decimal(x)+'°</strong> &nbsp; | &nbsp; Kategori kedalaman <strong>'+(+depth.value<70?'Dangkal (&lt; 70 km)':'Menengah/Dalam (≥ 70 km)')+'</strong>'
+ result.parentElement.className='result'
+ result.innerHTML='<h2>Hasil Klasifikasi</h2><p>Atur parameter gempa dan koordinat episentrum, lalu pilih Jalankan Simulasi.</p>';draw()
+}
+mag.oninput=depth.oninput=update
+province.onchange=()=>{previousPoint={x,y};let list=rows.filter(r=>r[1]===province.value),r=list[Math.floor(list.length/2)];x=r[3];y=r[2];keepVisible();syncFields(true)}
+function resetAll(){mag.step='.1';depth.step='1';x=120.15;y=-1.25;province.value='Central Sulawesi';mag.value=6.5;depth.value=30;home();syncFields()}
+function score(m,d,a,b,p){
+ let features=[a,b,d,4.8+1.5*m,m/(d+1)].map((v,i)=>(v-model.center[i])/model.scale[i]).concat(model.names.map(n=>+(n==='province_'+p)))
+ let sum=model.base
+ for(let t of model.trees){while(Array.isArray(t))t=t[Math.fround(features[t[0]])<=t[1]?2:3];sum+=t}
+ return 1/(1+Math.exp(-sum))
+}
+const riskName=p=>p<.3?'Rendah':p<.4?'Sedang':p<.7?'Tinggi':'Sangat Tinggi'
+const riskBands='Rendah di bawah 30%, sedang mulai 30% hingga kurang dari 40%, tinggi mulai 40% hingga kurang dari 70%, dan sangat tinggi mulai 70%.'
+const definitions=[
+ ['Probabilitas susulan','Estimasi model untuk setidaknya satu gempa susulan M ≥ 4,5 dalam tujuh hari. Kualitas kalibrasi probabilitas telah divalidasi pada data uji (Brier Score 0,195), namun tetap merupakan estimasi statistik untuk edukasi.'],
+ ['Tingkat risiko',riskBands+' Kategori ini menggambarkan skor simulasi, bukan ancaman kerusakan atau tingkat bahaya resmi BMKG.'],
+ ['SeismicEnergyLog','Perkiraan logaritma basis 10 dari energi gempa dalam joule. Rumusnya 4,8 + 1,5 × magnitudo.'],
+ ['ShallowQuakeIndex','Magnitudo dibagi (kedalaman dalam km + 1). Pada magnitudo yang sama, gempa lebih dangkal menghasilkan indeks lebih besar.']
+]
+function showDefinition(i){
+ helpTitle.textContent=definitions[i][0]
+ helpText.textContent=definitions[i][1];explain.showModal()
+}
+function predict(){
+ if(!validate())return
+ const m=+mag.value,d=+depth.value,prob=score(m,d,y,x,province.value),positive=prob>=.4
+ const risk=riskName(prob),pct=one(prob*100)+'%',area=local(province.value)
+ const metricValues=[pct,risk,(4.8+1.5*m).toFixed(2).replace('.',','),(m/(d+1)).toFixed(3).replace('.',',')]
+ result.parentElement.className='result ready'+(positive?' positive':'')
+ result.innerHTML=`<div class="banner">
+ <div class=kicker>Hasil klasifikasi · Label ${+positive} · Risiko ${risk}</div>
+ <h2>${positive?'Berpotensi terjadi gempa susulan':'Potensi gempa susulan di bawah ambang klasifikasi'}</h2>
+ <p>Model memperkirakan peluang <b>${pct}</b> untuk setidaknya satu gempa susulan <b>M ≥ 4,5 dalam 7 hari</b> setelah gempa utama di sekitar <b>${area}</b>.</p>
+ </div>
+ <div class=metrics>${metricValues.map((v,i)=>`<div class=metric><div>${definitions[i][0]}<button class=help aria-label="Penjelasan ${definitions[i][0]}" onclick="showDefinition(${i})">?</button></div><strong>${v}</strong></div>`).join('')}</div>
+ <div class=footnote>${example?'<p>Catatan USGS pada '+example[0]+' · '+example[6]+' susulan M ≥ 4,5 dalam 7 hari.</p>':''}
+ ${positive?'Skor mencapai atau melebihi ambang 40% (Label 1).':'Skor di bawah 40% (Label 0). Gempa susulan tetap dapat terjadi.'} Tingkat risiko hanya merangkum skor model.
+ <details><summary>Cara membaca hasil</summary><p>${riskBands} Kategori ini tidak mengukur dampak kerusakan dan bukan peringatan resmi BMKG. Label ditentukan sebelum pembulatan skor.</p></details></div>`
+ result.parentElement.scrollIntoView({behavior:'smooth',block:'nearest'})
+}
+function historyList(){
+ let data=rows.map((r,i)=>[r,i]).filter(([r])=>!filterEl.value||r[1]===filterEl.value).reverse()
+ stats.textContent=fmt(data.length)+' peristiwa · '+one(100*data.filter(([r])=>r[6]>0).length/data.length)+'% diikuti susulan M ≥ 4,5'
+ records.innerHTML=data.map(([r,i])=>'<tr><td>'+r[0]+'<td>'+local(r[1])+'<td>'+fmt(r[4])+'<td>'+fmt(r[5])+' km<td>'+r[6]+'<td><button onclick="replay('+i+')">Coba ↗</button>').join('')
+ records.closest('.scroll').scrollTop=0
+}
+filterEl.onchange=historyList
+function replay(i){let r=rows[i];tabs[0].click();home();x=r[3];y=r[2];province.value=r[1];mag.step=depth.step='0.01';mag.value=r[4];depth.value=r[5];centerSelection();syncFields();example=r;predict()}
+resetAll();new ResizeObserver(()=>{if(cv.clientWidth){w=cv.clientWidth;h=cv.clientHeight;draw()}}).observe(cv);document.fonts.ready.then(draw)
+</script></html>
